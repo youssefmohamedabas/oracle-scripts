@@ -1,0 +1,10 @@
+youssef mohamed abas
+---------------------
+
+delete from emp_his
+where rowid  not in 
+(
+select min(rowid)
+from emp_his
+group by employee_id
+)

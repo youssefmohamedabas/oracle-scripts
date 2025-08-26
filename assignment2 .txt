@@ -1,0 +1,9 @@
+select count(*),
+sum( case when to_char(hire_date,'yyyy')= 2002 then 1 else 0 end) as "2002",
+sum( case when to_char(hire_date,'yyyy')= 2003 then 1 else 0 end) as "2003",
+sum( case when to_char(hire_date,'yyyy')= 2004 then 1 else 0 end) as "2004",
+sum( case when to_char(hire_date,'yyyy')= 2005 then 1 else 0 end) as "2005",
+sum( case when to_char(hire_date,'yyyy')= 2006 then 1 else 0 end) as "2006"
+from employees
+where  hire_date between to_date('2002-01-01','yyyy-mm-dd') s
+                    AND to_date('2006-12-31','yyyy-mm-dd')

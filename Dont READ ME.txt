@@ -1,0 +1,85 @@
+ /* sql */
+------------------------
+select * from employees;
+----------------------------
+select * from dual;
+-----------------------
+select *
+from employees 
+where hire_date > '17-DEC-03'
+order by hire_date;
+
+------------------
+
+select first_name || ''|| last_name  || 'is'  as full_name
+from employees;
+
+-----------------
+
+select ' the name of employee is ' || first_name || ' ' || last_name as "Full name"
+ from employees;
+ 
+ --------------------
+ select q'a employee's name a' || first_name || ' ' || last_name as "Full name"
+ from employees;
+ ---------------------
+ select salary+1000 
+ from employees;
+ 
+ ----------------
+ select distinct department_id
+ from employees
+ order by department_id;
+ -----------------
+ desc employees;
+
+
+---------------------------
+select first_name,last_name,department_id,
+case department_id
+when  30 then 'z'
+when  80 then 'y'
+when  20 then 'x'
+when  60 then 'w'
+else 'a' end as dept
+from employees 
+order by dept desc,department_id asc;
+-----------------------------------------
+select next_day(to_date( '2025-01-01','yyyy-mm-dd') - 1, 'fri') + 7 * (LEVEL - 1) AS friday_date
+from dual
+connect by next_day(to_date( '2025-01-01','yyyy-mm-dd') - 1, 'fri') + 7 * (LEVEL - 1) <=  to_date( '2025-12-31','yyyy-mm-dd')
+order by friday_date;
+-----------------------------------------
+select next_day(to_date('31-12-2024','dd-mm-yyyy'),'fri')+7*(rownum-1)  as "friday"
+from employees
+where next_day(to_date('31-12-2024','dd-mm-yyyy'),'fri') +7*(rownum-1) <= to_date('31-12-2025','dd-mm-yyyy') and rownum <=52;
+-----------------------------------------
+select length(lower(trim('youssef mohamed abas'))) - length(replace(lower(trim('youssef mohamed abas')),lower('S'))) from dual;
+-----------------------------------------
+select max(e.salary) 
+from employees e
+where salary < (select max(salary) from employees);
+
+---------------------------------------
+select first_name,hire_date,count(*) over() as total
+from employees
+where hire_date  between to_date('2002-1-1','yyyy-mm-dd') and  to_date('2006-12-31','yyyy-mm-dd')
+order by hire_date asc;
+---------------------------------------
+SELECT hire_date, COUNT(*) AS employees_count
+FROM employees
+WHERE hire_date BETWEEN TO_DATE('2002-01-01','YYYY-MM-DD') 
+                    AND TO_DATE('2006-12-31','YYYY-MM-DD')
+GROUP BY hire_date
+ORDER BY hire_date ASC;
+---------------------------------------s
+SELECT TO_CHAR(hire_date, 'YYYY') AS hire_year,
+       COUNT(*) AS employees_count
+FROM employees
+WHERE hire_date BETWEEN TO_DATE('2002-01-01','YYYY-MM-DD') 
+                    AND TO_DATE('2006-12-31','YYYY-MM-DD')
+GROUP BY TO_CHAR(hire_date, 'YYYY')
+ORDER BY hire_year ASC;
+-------------------------------------
+
+

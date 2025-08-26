@@ -1,0 +1,74 @@
+select next_day(to_date('31-12-2024','dd-mm-yyyy'),'fri')+7*(rownum-1)  as "friday"
+from all_objects
+where next_day(to_date('31-12-2024','dd-mm-yyyy'),'fri') +7*(rownum-1) <= to_date('31-12-2025','dd-mm-yyyy') and rownum <=52  
+
+
+create table emp_his as select * from employees;
+
+
+insert into emp_his
+(select * from employees where employee_id=104);
+
+ 
+
+select count(*),employee_id
+from emp_his
+group by employee_id
+order by employee_id
+
+delete from emp_his
+where rowid  not in 
+(
+select min(rowid)
+from emp_his
+group by employee_id
+)
+
+select table_name 
+from user_tables
+
+
+select table_name 
+from all_tables
+
+select *
+from user_tab_columns
+
+SELECT column_name, data_type, data_length,
+ data_precision, data_scale, nullable
+ FROM   
+user_tab_columns
+ WHERE  table_name = 'EMPLOYEES'; 
+ 
+ 
+SELECT constraint_name, constraint_type,
+ search_condition, r_constraint_name, 
+delete_rule, status
+ FROM   
+user_constraints
+ WHERE  table_name = 'EMPLOYEES'; 
+ 
+ 
+ 
+ SELECT constraint_name, column_name
+ FROM   
+user_cons_columns
+ WHERE  table_name = 'EMPLOYEES';
+
+ COMMENT ON TABLE emp_his
+ IS ' this table is copy of employees check duplicate deleted or no from this table ';
+ 
+ 
+ 
+ COMMENT ON COLUMN emp_his.first_name
+ IS 'First name of the employee';
+ 
+
+ select * from USER_COL_COMMENTS
+/*ALL_TAB_COMMENTS
+USER_TAB_COMMENTS
+*/
+
+
+
+
