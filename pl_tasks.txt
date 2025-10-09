@@ -1,0 +1,154 @@
+set serveroutput on
+
+
+declare 
+
+    user_id employees.employee_id%type;
+    v_fname varchar2(30);
+    c_fname constant varchar2(30) :='admin';
+    test varchar2(30);
+    v_min_balance c_fname%type :='h' ;
+    v_werr varchar2(10) :=10 ;
+    v_wer number(10) :=10 ;
+    v_empplsnum number(20) :=v_wer+v_werr;
+    valid boolean := false;
+begin
+     select employee_id,first_name
+        into user_id,v_fname
+     from employees 
+     where employee_id=100;
+            test :=q'! user's information's !';
+             v_min_balance :='ww';
+             v_wer:=v_wer+1;
+              valid := (user_id >=100);
+
+    dbms_output.put_line(test ||' ' ||user_id||' '||v_fname||' made by  '||c_fname||' '||v_min_balance||' '||v_empplsnum||' '||
+    case  when valid then 'true'
+     when not valid then 'FALSE'
+         else 'NULL'
+    end);
+end;
+
+
+ DECLARE
+ v_outer_variable VARCHAR2(20):='GLOBAL VARIABLE';
+ BEGIN
+ DECLARE
+ v_inner_variable VARCHAR2(20):='INNER VARIABLE';
+ BEGIN
+ DBMS_OUTPUT.PUT_LINE(v_inner_variable);
+ DBMS_OUTPUT.PUT_LINE(v_outer_variable);
+ END;
+ DBMS_OUTPUT.PUT_LINE(v_outer_variable); 
+END;
+
+
+BEGIN <<outer>>
+ DECLARE
+ v_father_name VARCHAR2(20):='Patrick';
+ v_date_of_birth DATE:='20-Apr-1972';
+ BEGIN
+ DECLARE
+ v_child_name VARCHAR2(20):='Mike';
+ v_date_of_birth DATE:='12-Dec-2002';
+ BEGIN
+ DBMS_OUTPUT.PUT_LINE('Father''s Name: '||v_father_name);
+ DBMS_OUTPUT.PUT_LINE('Date of Birth: '
+ ||outer.v_date_of_birth);
+ DBMS_OUTPUT.PUT_LINE('Child''s Name: '||v_child_name);
+ DBMS_OUTPUT.PUT_LINE('Date of Birth: '||v_date_of_birth);
+ END;
+ END;
+ END outer;
+
+ alter table employees
+ add (number_of_days_monthes_years varchar2(100)
+);
+ select sysdate from dual;
+ declare 
+  first_emp employees.employee_id%type;
+  last_emp employees.employee_id%type;
+  mod_monthes number;
+  number_of_monthes number;
+  number_of_years number;
+  number_of_days number;
+  v_hire_date employees.hire_date%type;
+ begin
+    select min(employee_id),max(employee_id) into first_emp,last_emp 
+    from employees;
+    
+    for i in first_emp..last_emp loop
+        select hire_date into v_hire_date 
+        from employees 
+        where employee_id=i;
+     number_of_monthes  := floor(MONTHS_BETWEEN(SYSDATE, v_hire_date));
+     number_of_years    := floor(MONTHS_BETWEEN(SYSDATE, v_hire_date) / 12);
+     mod_monthes        := mod(number_of_monthes,12);
+     number_of_days   :=round((months_between(sysdate,v_hire_date) - number_of_monthes)*30);
+    update employees
+    set
+     number_of_days_monthes_years=number_of_years||' years '||mod_monthes||' monthes ' ||number_of_days||' days'
+      where employee_id=i;
+    end loop;
+    
+ end;
+
+SELECT MONTHS_BETWEEN(SYSDATE, TO_DATE('21-MAY-2007','DD-MON-YYYY')) AS diff_months,
+       FLOOR(MONTHS_BETWEEN(SYSDATE, TO_DATE('21-MAY-2007','DD-MON-YYYY'))) AS int_part,
+       ROUND(
+         MONTHS_BETWEEN(SYSDATE, TO_DATE('21-MAY-2007','DD-MON-YYYY'))
+         - FLOOR(MONTHS_BETWEEN(SYSDATE, TO_DATE('21-MAY-2007','DD-MON-YYYY')))
+       ,4) AS frac_part
+FROM dual;
+
+
+
+DECLARE
+    astrick VARCHAR2(29) := '                                                                                          ';
+BEGIN
+    FOR i IN 1..27 LOOP
+        astrick := astrick || '*';
+        CONTINUE WHEN mod(i,2) = 0;
+        DBMS_OUTPUT.PUT_LINE(astrick);
+    END LOOP;
+    FOR i IN REVERSE 1..26 LOOP
+        CONTINUE WHEN MOD(i,2) = 0;
+        --momken ast8dm rpad hena fe dbms bdl ma3ml substr
+        astrick := SUBSTR(astrick, 1, LENGTH(astrick) - 2); 
+        DBMS_OUTPUT.PUT_LINE(astrick);
+    END LOOP;
+END;
+
+DECLARE
+    astrick VARCHAR2(29) := '';
+BEGIN
+    FOR i IN 1..27 LOOP
+        astrick := astrick || '*';
+        CONTINUE WHEN mod(i,2) = 0;
+        DBMS_OUTPUT.PUT_LINE(lpad(' ',27-i) ||astrick);
+    END LOOP;
+    FOR i IN REVERSE 1..26 LOOP
+        CONTINUE WHEN MOD(i,2) = 0;
+        --momken ast8dm rpad hena fe dbms bdl ma3ml substr
+        astrick := SUBSTR(astrick, 1, LENGTH(astrick) - 2); 
+        DBMS_OUTPUT.PUT_LINE(lpad(' ',27-i) ||astrick);
+    END LOOP;
+END;
+
+
+BEGIN
+    -- الجزء الأول: الطلوع
+    FOR i IN 1..9 LOOP
+        CONTINUE WHEN MOD(i,2) = 0;
+        DBMS_OUTPUT.PUT_LINE(LPAD(' ', (9 - i)/2) || RPAD('*', i, '*'));
+    END LOOP;
+
+    -- الجزء الثاني: النزول
+    FOR i IN REVERSE 1..8 LOOP
+        CONTINUE WHEN MOD(i,2) = 0;
+        DBMS_OUTPUT.PUT_LINE(LPAD(' ', (9 - i)/2) || RPAD('*', i, '*'));
+    END LOOP;
+END;
+
+
+

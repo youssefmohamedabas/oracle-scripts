@@ -1,0 +1,23 @@
+CREATE OR REPLACE PROCEDURE UTLF(DIR  VARCHAR2,FILENAME  VARCHAR2) IS
+ VUTL  UTL_FILE.FILE_TYPE ;
+ CURSOR CUR IS SELECT * FROM EMPLOYEES ;
+ BEGIN
+   VUTL := UTL_FILE.FOPEN(DIR, FILENAME, 'W'); 
+   
+   utl_file.putf(vutl,' salary report created on %s\n',sysdate);
+   
+   utl_file.new_line(vutl);
+   
+   for i in cur loop
+     utl_file.putf(vutl,' employee %s takes %s monthly\n',RPAD(i.first_name,10,' ') ,RPAD(i.salary,5,' '));
+   end loop;
+   
+   utl_file.fclose(vutl);
+ end;
+/
+show errors;
+/
+Begin
+ utlf('MY_DIR' ,'Mohamed.txt');
+
+end;

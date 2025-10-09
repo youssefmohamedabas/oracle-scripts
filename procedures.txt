@@ -1,0 +1,175 @@
+DECLARE
+    l_cursor    INTEGER;
+    l_col_cnt   INTEGER;
+    l_desc_tab  DBMS_SQL.DESC_TAB;
+    l_vc        VARCHAR2(4000);
+    l_status    INTEGER;
+BEGIN
+    l_cursor := DBMS_SQL.OPEN_CURSOR;
+    DBMS_SQL.PARSE(l_cursor, 'SELECT * FROM employees WHERE ROWNUM <= 5', DBMS_SQL.NATIVE);
+
+    DBMS_SQL.DESCRIBE_COLUMNS(l_cursor, l_col_cnt, l_desc_tab);
+
+    FOR i IN 1 .. l_col_cnt LOOP
+        DBMS_SQL.DEFINE_COLUMN(l_cursor, i, l_vc, 4000);
+    END LOOP;
+
+    l_status := DBMS_SQL.EXECUTE(l_cursor);
+
+    WHILE DBMS_SQL.FETCH_ROWS(l_cursor) > 0 LOOP
+        FOR i IN 1 .. l_col_cnt LOOP
+            DBMS_SQL.COLUMN_VALUE(l_cursor, i, l_vc);
+            DBMS_OUTPUT.PUT(l_vc || ' | ');
+        END LOOP;
+        DBMS_OUTPUT.NEW_LINE;
+    END LOOP;
+
+    DBMS_SQL.CLOSE_CURSOR(l_cursor);
+END;
+/
+
+
+ CREATE OR REPLACE PROCEDURE query_emp 
+(p_id IN employees.employee_id%TYPE) AS
+ v_name employees.last_name%TYPE;
+ v_salary employees.salary%TYPE;
+ BEGIN 
+SELECT last_name, salary INTO v_name,v_salary
+ FROM employees 
+WHERE employee_id = p_id;
+ DBMS_OUTPUT.PUT_LINE(' Current Salary of '||v_name || ' is '|| v_salary);
+ END query_emp;
+ 
+ begin
+ query_emp(100);
+ end;
+
+
+CREATE OR REPLACE PROCEDURE ADD_JOB(
+    p_jobid      HR.jobs.job_id%TYPE,
+    p_name       HR.jobs.job_title%TYPE,
+    p_min_salary HR.jobs.min_salary%TYPE,
+    p_max_salary HR.jobs.max_salary%TYPE
+)
+IS
+BEGIN
+    INSERT INTO HR.jobs 
+    VALUES (p_jobid, p_name, p_min_salary, p_max_salary);
+END ADD_JOB;
+/
+
+
+ begin
+ ADD_JOB('JOO','Stock Clerk',20000,50000);
+ end;
+DESC jobs;
+
+
+
+
+
+
+
+CREATE OR REPLACE PROCEDURE DEL_JOB
+(p_job_id jobs.job_id%type)
+is 
+begin
+ delete from jobs
+ where job_id=p_job_id;
+ if sql%rowcount=0
+ then raise_application_error(-20203,'no job deleted');
+ else
+ dbms_output.put_line('Number of deleted jobs is:'||sql%rowcount);
+ end if;
+end DEL_JOB;
+
+
+begin 
+del_job('JOO');
+end;
+
+CREATE OR REPLACE PROCEDURE UPD_JOB
+(p_job_id jobs.job_id%type,
+p_JOB_title jobs.job_title%type)
+is 
+begin
+ update jobs
+ set job_title=p_job_title
+ where job_id=p_job_id;
+ if sql%rowcount=0
+ then raise_application_error(-20203,'no job updated');
+ else
+ dbms_output.put_line('Number of updated jobs is:'||sql%rowcount);
+ end if;
+end UPD_JOB;
+
+begin
+upd_job('it_Ss','ADMIN');
+end;
+
+
+
+
+-- lw 8yrt ay value bta3t  paramter no3o in hyde error lkn lw in out 3ady w lw out  w ba3t qema m3ah bytgahlha
+-- in ynf3 ta5od defualt lkn out w in out la2
+create or replace procedure getemployee
+( p_salary out employees.salary%type,
+  p_job_id out employees.job_id%type,
+  p_employee_id in  out employees.employee_id%type default 100)
+  as
+  begin
+  dbms_output.put_line(p_employee_id||' '||p_salary||' '||p_job_id);
+    
+  select salary,job_id into p_salary, p_job_id
+  from employees 
+  
+  where employee_id=p_employee_id;
+ dbms_output.put_line(p_employee_id||' '||p_salary||' '||p_job_id);
+
+    exception
+    when no_data_found then
+    DBMS_OUTPUT.PUT_LINE('No employee with this ID');
+
+     
+end getemployee;     
+
+declare
+v_salary number(30) default 2000;
+v_job_id varchar2(38);
+v_emp_id number default 200;
+begin
+getemployee(p_salary=>v_salary,p_job_id=>v_job_id,p_employee_id=>v_emp_id);
+dbms_output.put_line(v_emp_id||' '||v_salary||' '||v_job_id);
+end;
+
+
+
+
+
+
+
+create or replace procedure testt
+( p_salary in employees.salary%type default 1000,
+  p_job_id in  employees.job_id%type default 'ww',
+  p_employee_id out employees.employee_id%type)
+  as
+  begin
+  dbms_output.put_line(p_employee_id||' s'||p_salary||' '||p_job_id);
+    
+ dbms_output.put_line(p_employee_id||' s'||p_salary||' '||p_job_id);
+    p_employee_id:=30+70;
+    exception
+    when no_data_found then
+    DBMS_OUTPUT.PUT_LINE('No employee with this ID');
+
+     
+end testt;     
+
+declare
+v_salary number(30) default 2000;
+v_job_id varchar2(38);
+v_emp_id number default 200;
+begin
+testt(200,300,400);
+--dbms_output.put_line(v_emp_id);
+end;

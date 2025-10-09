@@ -1,0 +1,16 @@
+
+DECLARE
+    astrick VARCHAR2(29) := '';
+BEGIN
+    FOR i IN 1..27 LOOP
+        astrick := astrick || '*';
+        CONTINUE WHEN mod(i,2) = 0;
+        DBMS_OUTPUT.PUT_LINE(lpad(' ',27-i) ||astrick);
+    END LOOP;
+    FOR i IN REVERSE 1..26 LOOP
+        CONTINUE WHEN MOD(i,2) = 0;
+        --momken ast8dm rpad hena fe dbms bdl ma3ml substr
+        astrick := SUBSTR(astrick, 1, LENGTH(astrick) - 2); 
+        DBMS_OUTPUT.PUT_LINE(lpad(' ',27-i) ||astrick);
+    END LOOP;
+END;

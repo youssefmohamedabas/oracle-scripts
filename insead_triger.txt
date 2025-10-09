@@ -1,0 +1,20 @@
+create view v1 as select E.Employee_id , E. Last_name , E.Email , E.hire_date ,E.job_id , 
+                    E.Salary, E.Department_id , D.department_name
+    From Employees E , Departments D
+    where E.department_id = D.department_id
+
+/***************************************/
+
+insert into v1 values (999,'Nabil' , 'NN' , sysdate, 'SH_CLERK', 5000,333,'Global Academy')
+
+/***************************************/
+
+Create or replace Trigger tr2 instead of insert on v1
+for each row
+begin
+    Insert into Departments (Department_id , Department_name)
+                    Values  (:NEW.Department_id,:NEW.Department_Name);
+    insert into employees (Employee_id , Last_name , Email , hire_date ,job_id ,Salary, Department_id)
+                    Values(:NEW.Employee_id ,:NEW.Last_name ,:NEW.Email ,:NEW.hire_date ,:NEW.job_id ,
+                            :NEW.Salary, :NEW.Department_id);
+End;

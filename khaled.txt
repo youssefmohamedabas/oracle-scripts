@@ -1,0 +1,7 @@
+Khaled Osama 
+/////////////////////////
+select employee_id, rnum
+from (
+    select employee_id, rownum as rnum from employees
+)
+where mod(rnum,&divider) = 0

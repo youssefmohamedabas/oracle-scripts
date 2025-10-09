@@ -1,0 +1,31 @@
+ alter table employees
+ add (number_of_days_monthes_years varchar2(100)
+);
+ 
+ declare 
+  first_emp employees.employee_id%type;
+  last_emp employees.employee_id%type;
+  mod_monthes number;
+  number_of_monthes number;
+  number_of_years number;
+  number_of_days number;
+  v_hire_date employees.hire_date%type;
+ begin
+    select min(employee_id),max(employee_id) into first_emp,last_emp 
+    from employees;
+    
+    for i in first_emp..last_emp loop
+        select hire_date into v_hire_date 
+        from employees 
+        where employee_id=i;
+     number_of_monthes  := floor(MONTHS_BETWEEN(SYSDATE, v_hire_date));
+     number_of_years    := floor(MONTHS_BETWEEN(SYSDATE, v_hire_date) / 12);
+     mod_monthes        := mod(number_of_monthes,12);
+     number_of_days   :=round((months_between(sysdate,v_hire_date) - number_of_monthes)*30);
+    update employees
+    set
+     number_of_days_monthes_years=number_of_years||' years '||mod_monthes||' monthes ' ||number_of_days||' days'
+      where employee_id=i;
+    end loop;
+    
+ end;
